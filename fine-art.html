@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fine Art · Philippe Shangti</title>
+<meta name="description" content="The complete fine art photography of Philippe Shangti, organised by collection." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="grain"></div>
+<header id="app-header"></header>
+
+<main>
+  <section class="page-intro"><div class="wrap">
+    <p class="kicker anim">Fine Art &middot; Photographs</p>
+    <h1 class="anim d1">The <em>collections</em>.</h1>
+    <p class="lead anim d2">Limited-edition photographs from 2010 to 2026, categorised by collection. Many works are no longer available; for a specific piece, contact the studio.</p>
+  </div></section>
+
+  <!-- COLLECTIONS -->
+  <section class="section" id="collections"><div class="wrap">
+    <div class="sec-head anim"><div><p class="kicker">Series</p><h2>Browse by collection.</h2></div>
+      <div class="meta" id="coll-meta"></div></div>
+    <div class="coll-grid" id="coll-grid"></div>
+  </div></section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery"><div class="wrap">
+    <div class="sec-head anim"><div><p class="kicker">All Works</p><h2 id="gallery-title">Every work.</h2></div>
+      <div class="meta" id="result-count"></div></div>
+    <div class="filters anim" id="filters"></div>
+    <div class="masonry" id="masonry"></div>
+    <div class="empty" id="empty" hidden>No works match <span id="empty-q"></span>. <a href="fine-art.html" class="tlink" style="border:0;padding:0;display:inline-flex">Show all</a></div>
+    <div id="sentinel"></div>
+    <div class="loadmore" id="loadmore" hidden><button class="tlink" id="loadmore-btn" style="border-bottom:1px solid var(--hair-2)">Load more works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
+  </div></section>
+</main>
+
+<div id="app-footer"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var ALL=window.ARTWORKS||[], COLLS=window.COLLECTIONS||[];
+  var masonry=document.getElementById('masonry'), filtersEl=document.getElementById('filters'),
+      sentinel=document.getElementById('sentinel'), loadmore=document.getElementById('loadmore'),
+      resultCount=document.getElementById('result-count'), emptyEl=document.getElementById('empty'),
+      emptyQ=document.getElementById('empty-q'), gTitle=document.getElementById('gallery-title'), BATCH=24;
+  var current=ALL.slice(), shown=0, query='';
+
+  /* collections showcase */
+  var grid=document.getElementById('coll-grid');
+  var named=COLLS.filter(function(c){ return c.name!=='Other Works'; });
+  document.getElementById('coll-meta').textContent=named.length+' collections';
+  named.forEach(function(c){
+    var a=document.createElement('div'); a.className='coll anim'; if(window.PS) window.PS.watch(a);
+    a.innerHTML='<div class="ph"><img referrerpolicy="no-referrer" loading="lazy" alt="'+c.name+'"></div><div class="meta"><span class="nm"></span><span class="ct">'+(c.year||(c.count+' works'))+'</span></div>';
+    a.querySelector('img').src=c.cover; a.querySelector('.nm').textContent=c.name;
+    a.querySelector('img').onerror=function(){ a.remove(); };
+    a.onclick=function(){ applyFilter(c.name); document.getElementById('gallery').scrollIntoView({behavior:'smooth',block:'start'}); };
+    grid.appendChild(a);
+  });
+
+  /* filters: All + top 8 by count */
+  var chips=['All'].concat(COLLS.filter(function(c){ return c.name!=='Other Works'; }).slice().sort(function(a,b){ return b.count-a.count; }).slice(0,8).map(function(c){ return c.name; }));
+  var counts={All:ALL.length}; COLLS.forEach(function(c){ counts[c.name]=c.count; });
+  chips.forEach(function(name){ var b=document.createElement('button'); b.dataset.name=name; if(name==='All') b.classList.add('active');
+    b.innerHTML=name+' <span class="n">'+counts[name]+'</span>';
+    b.onclick=function(){ applyFilter(name); document.getElementById('gallery').scrollIntoView({behavior:'smooth',block:'start'}); };
+    filtersEl.appendChild(b); });
+  function setActive(name){ filtersEl.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active', x.dataset.name===name); }); }
+
+  function makeCard(a, idx){
+    var c=document.createElement('figure'); c.className='card anim'; if(window.PS) window.PS.watch(c);
+    var img=document.createElement('img'); img.src=a.u; img.alt=a.t; img.loading='lazy'; img.decoding='async'; img.setAttribute('referrerpolicy','no-referrer'); img.onerror=function(){ c.remove(); };
+    var ov=document.createElement('figcaption'); ov.className='ov'; ov.innerHTML='<div class="t"></div><div class="c"></div>';
+    ov.querySelector('.t').textContent=a.t; ov.querySelector('.c').textContent=a.c;
+    c.appendChild(img); c.appendChild(ov); c.onclick=function(){ if(window.PS) window.PS.openLightbox(current, idx); }; return c;
+  }
+  function renderBatch(){
+    current.slice(shown, shown+BATCH).forEach(function(a,i){ masonry.appendChild(makeCard(a, shown+i)); });
+    shown+=Math.min(BATCH, current.length-shown);
+    resultCount.textContent=current.length+(current.length===1?' work':' works');
+    emptyEl.hidden=current.length>0; if(!emptyEl.hidden) emptyQ.textContent='"'+query+'"';
+    loadmore.hidden=shown>=current.length;
+  }
+  function rerender(){ masonry.innerHTML=''; shown=0; renderBatch(); }
+  function applyFilter(name){ query=''; setActive(name); gTitle.textContent = name==='All' ? 'Every work.' : name+'.';
+    current = name==='All' ? ALL.slice() : ALL.filter(function(a){return a.c===name;}); rerender(); }
+  function applySearch(q){ query=q; setActive('__none'); gTitle.textContent='Results for "'+q+'".'; var s=q.trim().toLowerCase();
+    current = !s ? ALL.slice() : ALL.filter(function(a){ return a.t.toLowerCase().indexOf(s)>-1 || a.c.toLowerCase().indexOf(s)>-1; }); rerender(); }
+  document.getElementById('loadmore-btn').onclick=renderBatch;
+  new IntersectionObserver(function(e){ if(e[0].isIntersecting && shown<current.length) renderBatch(); },{rootMargin:'700px'}).observe(sentinel);
+
+  /* honour ?s= search param from header search */
+  var q=new URLSearchParams(location.search).get('s');
+  if(q){ applySearch(q); setTimeout(function(){ document.getElementById('gallery').scrollIntoView({behavior:'smooth',block:'start'}); },300); }
+  else renderBatch();
+})();
+</script>
+</body>
+</html>

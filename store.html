@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Store · Philippe Shangti</title>
+<meta name="description" content="Prints, books, plates and accessories from the Philippe Shangti studio." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="grain"></div>
+<header id="app-header"></header>
+<main>
+  <section class="page-intro"><div class="wrap">
+    <p class="kicker anim">Store</p>
+    <h1 class="anim d1">Editions &amp; <em>objects</em>.</h1>
+    <p class="lead anim d2">Prints, books, hand-finished plates and accessories carrying the artist's universe. Browse by category; orders and shipping are arranged with the studio.</p>
+  </div></section>
+
+  <section class="section" style="border-top:0"><div class="wrap">
+    <div class="store-grid">
+      <div class="store-cat anim" data-cat="Prints"><div class="ct">99 pieces</div><div class="nm">Prints</div></div>
+      <div class="store-cat anim" data-cat="Clothes and Accessories"><div class="ct">88 pieces</div><div class="nm">Clothes &amp; Accessories</div></div>
+      <div class="store-cat anim" data-cat="Books"><div class="ct">66 pieces</div><div class="nm">Books</div></div>
+      <div class="store-cat anim" data-cat="Plates"><div class="ct">22 pieces</div><div class="nm">Plates</div></div>
+      <div class="store-cat anim" data-cat="New Plates"><div class="ct">22 pieces</div><div class="nm">New Plates</div></div>
+      <div class="store-cat anim" data-cat="Miniatures Sculptures"><div class="ct">22 pieces</div><div class="nm">Miniatures Sculptures</div></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap anim">
+    <p class="kicker">Orders</p>
+    <h2 style="font-size:clamp(30px,4.6vw,64px);margin-top:14px;max-width:18ch;line-height:1">Order through the <em>studio</em>.</h2>
+    <p class="lead" style="margin:22px 0 30px">Tell us the category and piece you are interested in and we will confirm availability, pricing and worldwide shipping.</p>
+    <a href="mailto:contact@philippeshangti.com" class="tlink">contact@philippeshangti.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></section>
+</main>
+<div id="app-footer"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+  document.querySelectorAll('.store-cat').forEach(function(c){
+    c.onclick=function(){ location.href='mailto:contact@philippeshangti.com?subject='+encodeURIComponent('Store enquiry: '+c.dataset.cat); };
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Philippe Shangti · Contemporary Fine Art Photography</title>
+<meta name="description" content="The official world of Philippe Shangti, a leading French contemporary photographer turning glamour into social commentary." />
+<meta property="og:title" content="Philippe Shangti · Luxury Futuristic World" />
+<meta property="og:image" content="https://www.philippeshangti.com/wp-content/uploads/2026/04/Luxury-futuristics-world.jpg" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="grain"></div>
+<header id="app-header"></header>
+
+<main>
+  <!-- HERO CAROUSEL: 7 works from the new collection -->
+  <section class="hero-c" id="hero">
+    <div class="hc-track" id="hc-track"></div>
+    <div class="hc-cta"><a href="fine-art.html" class="tlink" style="border-color:#f6f5f14d;color:#f6f5f1">All Fine Art <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="hc-cap"><div class="wrap">
+      <div class="ck" id="hc-kicker">New Collection &middot; 2026</div>
+      <div class="ct" id="hc-title">Luxury Futuristic World</div>
+      <div class="cn" id="hc-name"></div>
+    </div></div>
+    <div class="hc-ui"><div class="wrap">
+      <div class="hc-dots" id="hc-dots"></div>
+      <div class="hc-arrows">
+        <button id="hc-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button id="hc-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section" style="border-top:0">
+    <div class="wrap split">
+      <div class="anim"><p class="kicker">Contemporary Fine Art Photography</p>
+        <h2 style="font-size:clamp(30px,4.4vw,60px);margin-top:16px;line-height:1.05">A bold, provocative universe that <em>disrupts</em> the art scene.</h2></div>
+      <div class="anim d1 prose">
+        <p>Philippe Shangti is a leading French contemporary photographer, revealed in Saint-Tropez in 2010 with his first collection, Art vs Drugs. For more than fifteen years he has produced a new collection every year, each built around a single societal theme.</p>
+        <p>His work fuses high glamour with sharp social commentary, confronting the excesses of modern society through saturated colour and staged spectacle.</p>
+        <p style="margin-top:24px"><a href="bio.html" class="tlink">Read the biography <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOGNITION -->
+  <section class="section">
+    <div class="wrap">
+      <div class="anim"><p class="kicker">Recognition</p><h2 style="font-size:clamp(28px,3.6vw,50px);margin-top:14px">A record on the wall.</h2></div>
+      <div class="stats" style="margin-top:clamp(34px,5vh,54px)">
+        <div class="stat anim"><div class="num">&euro;290,000</div><div class="cap">Single work sold at the L'Astarossa auction, Monaco, 2024.</div></div>
+        <div class="stat anim d1"><div class="num">58th</div><div class="cap">Venice Biennale, representing Andorra in 2019.</div></div>
+        <div class="stat anim d2"><div class="num">90th</div><div class="cap">Selected by Studio Harcourt for its 90th-anniversary portrait, 2025.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section class="section">
+    <div class="wrap anim">
+      <p class="kicker">Collector's Access</p>
+      <h2 style="font-size:clamp(34px,5.4vw,78px);margin-top:16px;max-width:15ch;line-height:1">Acquire a piece of the <em>spectacle</em>.</h2>
+      <p class="lead" style="margin:24px 0 32px">Private viewings, edition availability, and commission enquiries are handled directly through the studio.</p>
+      <a href="contact.html" class="tlink">Request collector's access <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<div id="app-footer"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var works=(window.ARTWORKS||[]).filter(function(a){ return a.c==='Luxury Futuristic World'; }).slice(0,7);
+  if(!works.length) works=(window.ARTWORKS||[]).slice(0,7);
+  var track=document.getElementById('hc-track'), dots=document.getElementById('hc-dots');
+  var titleEl=document.getElementById('hc-name');
+  works.forEach(function(w,i){
+    var s=document.createElement('div'); s.className='hc-slide';
+    s.innerHTML='<img src="'+w.u+'" alt="'+w.t+'" referrerpolicy="no-referrer" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'><div class="hc-scrim"></div>';
+    s.onclick=function(){ if(window.PS) window.PS.openLightbox(works, i); };
+    track.appendChild(s);
+    var d=document.createElement('button'); d.className='hc-dot'+(i===0?' on':''); d.setAttribute('aria-label','Slide '+(i+1));
+    d.onclick=function(){ go(i); }; dots.appendChild(d);
+  });
+  var idx=0, n=works.length, timer;
+  function render(){
+    track.style.transform='translateX(-'+(idx*100)+'%)';
+    dots.querySelectorAll('.hc-dot').forEach(function(d,i){ d.classList.toggle('on',i===idx); });
+    titleEl.textContent=works[idx].t;
+  }
+  function go(i){ idx=(i+n)%n; render(); restart(); }
+  function next(){ go(idx+1); } function prev(){ go(idx-1); }
+  function restart(){ clearInterval(timer); timer=setInterval(next,5000); }
+  document.getElementById('hc-next').onclick=next;
+  document.getElementById('hc-prev').onclick=prev;
+  if(n>0){ render(); restart(); }
+})();
+</script>
+</body>
+</html>

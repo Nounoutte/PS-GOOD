@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Exhibitions · Philippe Shangti</title>
+<meta name="description" content="Exhibitions, immersive venues and live shows by Philippe Shangti." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="grain"></div>
+<header id="app-header"></header>
+<main>
+  <section class="page-intro"><div class="wrap">
+    <p class="kicker anim">Exhibitions</p>
+    <h1 class="anim d1">Where to <em>experience</em> the work.</h1>
+    <p class="lead anim d2">"Art is not only meant to be observed but also to be experienced." From museum shows to immersive dining venues and live photo-shoot performances.</p>
+  </div></section>
+
+  <section class="section" style="border-top:0"><div class="wrap">
+    <div class="tabs anim" id="tabs">
+      <button class="active" data-tab="future">Future</button>
+      <button data-tab="past">Past</button>
+      <button data-tab="immersive">Immersive</button>
+      <button data-tab="live">Live Show</button>
+    </div>
+
+    <div class="tabpanel active" id="future"><div class="plist">
+      <div class="prow"><div class="yr">Apr 7 &ndash; Dec 20, 2026</div><div><h3>Luxury Futuristic World</h3><p>Exposici&oacute; al Museu, Museum of Escaldes, Andorra.</p></div></div>
+      <div class="prow"><div class="yr">Apr 1, 2026</div><div><h3>The Future 2320 &mdash; Andorra Premiere</h3><p>Screening of "Philippe Shangti, The Future 2320", Escaldes, Andorra.</p></div></div>
+      <div class="prow"><div class="yr">Apr 4&ndash;5, 2026</div><div><h3>The Future 2320 &times; Luxury Futuristic World</h3><p>Private screening and exhibition, Museum of Escaldes, Andorra.</p></div></div>
+      <div class="prow"><div class="yr">Mar 12&ndash;15, 2026</div><div><h3>Lille Art Week</h3><p>Presta Art Gallery, Lille, France.</p></div></div>
+      <div class="prow"><div class="yr">May 7, 2026</div><div><h3>The Future 2320 &mdash; France Premiere</h3><p>Le Grand Rex, Paris, France.</p></div></div>
+      <div class="prow"><div class="yr">May 19, 2026</div><div><h3>Shoot Live Show</h3><p>La Cantatrice Chauve, Waterloo, Belgium.</p></div></div>
+    </div></div>
+
+    <div class="tabpanel" id="past"><div class="plist">
+      <div class="prow"><div class="yr">2025</div><div><h3>Paris Photo &middot; BRAFA &middot; Art Montpellier</h3><p>Over twenty exhibitions across Paris, Vienna, Montpellier, a Colmar retrospective, and galleries in Saint-Tropez and Biarritz.</p></div></div>
+      <div class="prow"><div class="yr">2025</div><div><h3>Mona Lisa Released &mdash; BRAFA, Brussels</h3><p>Presented by Galerie Montanari after its showing at the Mus&eacute;e des Beaux-Arts de Carcassonne.</p></div></div>
+      <div class="prow"><div class="yr">2024</div><div><h3>Artcurial, Paris</h3><p>Launch of the monograph "Futurspective" by Renaud Siegmann; second show at Carcassonne.</p></div></div>
+      <div class="prow"><div class="yr">2021</div><div><h3>Erarta Museum of Contemporary Art</h3><p>Retrospective "Flavor of Sensuality", Saint Petersburg.</p></div></div>
+      <div class="prow"><div class="yr">2019</div><div><h3>Venice Biennale</h3><p>Represented Andorra at the 58th International Art Exhibition.</p></div></div>
+      <div class="prow"><div class="yr">2010</div><div><h3>Art vs Drugs &mdash; debut</h3><p>First collection revealed in Saint-Tropez.</p></div></div>
+    </div></div>
+
+    <div class="tabpanel" id="immersive"><div class="plist">
+      <div class="prow"><div class="yr">Venue</div><div><h3>La Ferme Saint Amour</h3><p>Courchevel. A multisensory journey combining artworks, sculptures and dining.</p></div></div>
+      <div class="prow"><div class="yr">Venue</div><div><h3>L'Op&eacute;ra Saint Tropez</h3><p>Saint-Tropez. Restaurant and art gallery in one immersive space.</p></div></div>
+      <div class="prow"><div class="yr">Venue</div><div><h3>La Petite For&ecirc;t</h3><p>Andorra. Art, sculpture and gastronomy under one roof.</p></div></div>
+    </div></div>
+
+    <div class="tabpanel" id="live"><div class="prose" style="padding-top:10px">
+      <p>During a Photo Shoot Live Show, the exhibition space transforms into a working studio. Visitors watch a piece come to life in real time, revealing the staging, lighting and direction behind each photograph, and the authenticity of the work.</p>
+      <p style="margin-top:20px"><a href="contact.html" class="tlink">Enquire about dates <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div></div>
+  </div></section>
+</main>
+<div id="app-footer"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+  var tabs=document.getElementById('tabs');
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    tabs.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active',x===b); });
+    var id=b.dataset.tab;
+    document.querySelectorAll('.tabpanel').forEach(function(p){ p.classList.toggle('active',p.id===id); });
+  });
+})();
+</script>
+</body>
+</html>
